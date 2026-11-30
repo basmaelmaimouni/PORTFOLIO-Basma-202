@@ -103,6 +103,11 @@ $files = [
           ['Partie E — Mini-projet', 'docs/m-203/MongoDb/atelier 2/Rapport Mini-Projet — Partie E (Atelier 2 MongoDB).pdf'],
         ],
       ],
+       'Atelier 3' => [
+        'ateliers' => [
+          ['Atelier 3', 'docs/m-203/MongoDb/Atelier3_MongoDB_Basma.pdf'],
+        ],
+      ],
     ],
   ],
   'M204' => [],
