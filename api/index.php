@@ -92,10 +92,18 @@ $files = [
       ],
     ],
     'MongoDb' => [
-      'ateliers' => [
-        ['Atelier 1', 'docs/m-203/MongoDb/rapport_atelier1_mongodb.pdf'],
+      'Atelier 1' => [
+        'ateliers' => [
+          ['Atelier 1', 'docs/m-203/MongoDb/rapport_atelier1_mongodb.pdf'],
         ],
       ],
+      'Atelier 2' => [
+        'ateliers' => [
+          ['Parties A à D', 'docs/m-203/MongoDb/atelier 2/Rapport_Atelier_2_MongoDB_Parties_A_a_D.pdf'],
+          ['Partie E — Mini-projet', 'docs/m-203/MongoDb/atelier 2/Rapport Mini-Projet — Partie E (Atelier 2 MongoDB).pdf'],
+        ],
+      ],
+    ],
   ],
   'M204' => [],
   'M205' => [],
@@ -116,12 +124,23 @@ $projectFiles = [
 /* ================== من هنا لتحت ما تقيسش والو ================== */
 function mkUrl($path){ global $url; return $url.'/api/pdf.php?file='.rawurlencode($path); }
 function mkList($l){ return array_map(fn($f) => ['name' => $f[0], 'url' => preg_match('/^https?:\\/\\//', $f[1]) ? $f[1] : mkUrl($f[1]), 'external' => (bool) preg_match('/^https?:\\/\\//', $f[1])], $l); }
-function cnt($d, $t){ $n = 0; foreach ($d as $p) $n += count($p['types'][$t] ?? []); return $n; }
+function cnt($d, $t){ $n = 0; foreach ($d as $p) { $n += count($p['types'][$t] ?? []); foreach (($p['groups'] ?? []) as $group) $n += count($group['types'][$t] ?? []); } return $n; }
 function tagsOf($d){ $l = array_filter(array_column($d, 'label')); return $l ?: ['TD', 'Ateliers', 'Projets']; }
 $data = [];
 foreach ($modules as $id => $m) {
   $data[$id] = [];
   foreach (($files[$id] ?? []) as $label => $types) {
+    $nestedLabels = array_diff(array_keys($types), ['td', 'ateliers', 'projets']);
+    if ($nestedLabels) {
+      $groups = [];
+      foreach ($nestedLabels as $groupLabel) {
+        $groupTypes = [];
+        foreach (['td', 'ateliers', 'projets'] as $k) if (!empty($types[$groupLabel][$k])) $groupTypes[$k] = mkList($types[$groupLabel][$k]);
+        $groups[] = ['label' => $groupLabel, 'types' => $groupTypes];
+      }
+      $data[$id][] = ['label' => $label, 'types' => [], 'groups' => $groups];
+      continue;
+    }
     $t = [];
     foreach (['td', 'ateliers', 'projets'] as $k) if (!empty($types[$k])) $t[$k] = mkList($types[$k]);
     $data[$id][] = ['label' => $label, 'types' => $t];
@@ -368,7 +387,7 @@ const PF=<?= json_encode($pfiles, JSON_UNESCAPED_UNICODE) ?>;
 const LAB={td:'📘 TD',ateliers:'🛠️ Ateliers',projets:'📁 Projets'};
 const $=id=>document.getElementById(id);
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let cur=null,part=0,ty=null;
+let cur=null,part=0,subpart=0,ty=null;
 let certificateTrigger=null;
 
 function show(m){$('modal').classList.add('open');document.body.style.overflow='hidden';$('view').innerHTML=''}
@@ -401,18 +420,20 @@ function closeCertificate(){
   if(certificateTrigger){certificateTrigger.focus();certificateTrigger=null}
 }
 function openMod(id){
-  cur=id;part=0;show();$('mid').textContent=id;$('mt').textContent=MODS[id][0];
+  cur=id;part=0;subpart=0;ty=null;show();$('mid').textContent=id;$('mt').textContent=MODS[id][0];
   $('tabs').style.display='block';draw();
 }
 function draw(){
-  const P=DATA[cur],p=P[part],types=Object.keys(p.types);
+  const P=DATA[cur],p=P[part],groups=p.groups||[],group=groups[subpart],current=group||p,types=Object.keys(current.types);
   if(!types.includes(ty))ty=types[0];
   let h='';
   if(P.length>1)h+='<div class="parts">'+P.map((x,i)=>`<button class="part${i===part?' on':''}" onclick="setPart(${i})">${esc(x.label||'Général')}</button>`).join('')+'</div>';
-  h+='<div class="tabs2">'+types.map(k=>`<button class="tab${k===ty?' on':''}" onclick="setTy('${k}')">${LAB[k]} (${p.types[k].length})</button>`).join('')+'</div>';
-  $('tabs').innerHTML=h;render(p.types[ty]||[]);$('view').innerHTML='';
+  if(groups.length>0)h+='<div class="parts">'+groups.map((x,i)=>`<button class="part${i===subpart?' on':''}" onclick="setSubpart(${i})">${esc(x.label)}</button>`).join('')+'</div>';
+  if(types.length>0)h+='<div class="tabs2">'+types.map(k=>`<button class="tab${k===ty?' on':''}" onclick="setTy('${k}')">${LAB[k]} (${current.types[k].length})</button>`).join('')+'</div>';
+  $('tabs').innerHTML=h;render(current.types[ty]||[]);$('view').innerHTML='';
 }
-function setPart(i){part=i;draw()}
+function setPart(i){part=i;subpart=0;ty=null;draw()}
+function setSubpart(i){subpart=i;ty=null;draw()}
 function setTy(k){ty=k;draw()}
 function openProj(i){
   show();$('mid').textContent='PROJET';$('mt').textContent=PROJ[i][0];
