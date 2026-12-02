@@ -108,6 +108,11 @@ $files = [
           ['Atelier 3', 'docs/m-203/MongoDb/Atelier3_MongoDB_Basma.pdf'],
         ],
       ],
+       'Atelier 4' => [
+        'ateliers' => [
+          ['Atelier 4', 'docs/m-203/MongoDb/Rapport_Atelier_4_MongoDB.pdf'],
+        ],
+      ],
     ],
   ],
   'M204' => [],
