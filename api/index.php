@@ -113,6 +113,22 @@ $files = [
           ['Atelier 4', 'docs/m-203/MongoDb/Rapport_Atelier_4_MongoDB.pdf'],
         ],
       ],
+      'Atelier 5' => [
+        'ateliers' => [
+          ['Atelier 5', 'docs/m-203/MongoDb/Rapport_Atelier5_MongoDB_Basma_Elmaimouni.pdf'],
+        ],
+      ],
+      'Atelier 6' => [
+        'ateliers' => [
+          ['Atelier 6', 'docs/m-203/MongoDb/Rapport_Atelier_6.pdf'],
+        ],
+      ],
+      'Atelier 7' => [
+        'ateliers' => [
+          ['Atelier 7', 'docs/m-203/MongoDb/Rapport_atelier_7.pdf'],
+        ],
+      ],
+
     ],
   ],
   'M204' => [],
