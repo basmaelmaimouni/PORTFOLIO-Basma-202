@@ -120,7 +120,7 @@ $files = [
       ],
       'Atelier 6' => [
         'ateliers' => [
-          ['Atelier 6', 'docs/m-203/MongoDb/Rapport_Atelier_6.pdf'],
+          ['Atelier 6', 'docs/m-203/MongoDb/Rapport_ Atelier_mng6.pdf'],
         ],
       ],
       'Atelier 7' => [
