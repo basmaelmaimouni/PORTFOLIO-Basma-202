@@ -132,8 +132,10 @@ $files = [
     ],
   ],
   'M204' => [
-    'ateliers' => [
-      ['Atelier 1', 'docs/m-204/Rapport Atelier 1 - JavaScript moderne.pdf'],
+    'Ateliers' => [
+      'ateliers' => [
+        ['Atelier 1', 'docs/m-204/Rapport Atelier 1 - JavaScript moderne.pdf'],
+      ],
     ],
   ],
   'M205' => [],
