@@ -136,7 +136,7 @@ $files = [
       'ateliers' => [
         ['Atelier 1', 'docs/m-204/Rapport Atelier 1 - JavaScript moderne.pdf'],
         ['Atelier 2', 'docs/m-204/Rapport_Atelier2_Pierre_Feuille_Ciseaux.pdf', 'http://127.0.0.1:5500/index.html'],
-        ['Atelier 3', 'docs/m-204/Rapport_Atelier3_Basma_Elmaimouni.pdf', 'http://127.0.0.1:5500/index.html'],
+        ['Atelier 3', 'docs/m-204/Rapport_Atelier3_Basma_Elmaimouni.pdf', 'http://127.0.0.1:5501/index.html'],
       ],
     ],
   ],
