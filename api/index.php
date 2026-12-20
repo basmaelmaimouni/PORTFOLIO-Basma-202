@@ -135,8 +135,8 @@ $files = [
     'Ateliers' => [
       'ateliers' => [
         ['Atelier 1', 'docs/m-204/Rapport Atelier 1 - JavaScript moderne.pdf'],
-        ['Atelier 2', 'docs/m-204/Rapport_Atelier2_Pierre_Feuille_Ciseaux.pdf'],
-        ['Atelier 3', 'docs/m-204/Rapport_Atelier3_Basma_Elmaimouni.pdf'],
+        ['Atelier 2', 'docs/m-204/Rapport_Atelier2_Pierre_Feuille_Ciseaux.pdf', 'http://127.0.0.1:5500/index.html'],
+        ['Atelier 3', 'docs/m-204/Rapport_Atelier3_Basma_Elmaimouni.pdf', 'http://127.0.0.1:5500/index.html'],
       ],
     ],
   ],
@@ -157,7 +157,12 @@ $projectFiles = [
 ];
 /* ================== من هنا لتحت ما تقيسش والو ================== */
 function mkUrl($path){ global $url; return $url.'/api/pdf.php?file='.rawurlencode($path); }
-function mkList($l){ return array_map(fn($f) => ['name' => $f[0], 'url' => preg_match('/^https?:\\/\\//', $f[1]) ? $f[1] : mkUrl($f[1]), 'external' => (bool) preg_match('/^https?:\\/\\//', $f[1])], $l); }
+function mkList($l){ return array_map(fn($f) => [
+  'name' => $f[0],
+  'url' => preg_match('/^https?:\\/\\//', $f[1]) ? $f[1] : mkUrl($f[1]),
+  'external' => (bool) preg_match('/^https?:\\/\\//', $f[1]),
+  'projectUrl' => $f[2] ?? null,
+], $l); }
 function cnt($d, $t){ $n = 0; foreach ($d as $p) { $n += count($p['types'][$t] ?? []); foreach (($p['groups'] ?? []) as $group) $n += count($group['types'][$t] ?? []); } return $n; }
 function tagsOf($d){ $l = array_filter(array_column($d, 'label')); return $l ?: ['TD', 'Ateliers', 'Projets']; }
 $data = [];
@@ -477,7 +482,7 @@ function renderOld(f){
   $('list').innerHTML=f.length?f.map((x,i)=>`<div class="file" style="animation-delay:${i*.05}s"><span>📄 ${esc(x.name)}</span><div><button onclick="prev('${x.url}')">Voir</button><a href="${x.url}" download>Télécharger</a></div></div>`).join(''):'<div class="empty">Aucun fichier pour le moment 📭</div>';
 }
 function render(f){
-  $('list').innerHTML=f.length?f.map((x,i)=>`<div class="file" style="animation-delay:${i*.05}s"><span>📄 ${esc(x.name)}</span><div>${x.external?`<a class="file-open" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">Voir</a>`:`<button onclick="prev('${x.url}')">Voir</button><a href="${x.url}" download>Télécharger</a>`}</div></div>`).join(''):'<div class="empty">Aucun fichier pour le moment 📭</div>';
+  $('list').innerHTML=f.length?f.map((x,i)=>`<div class="file" style="animation-delay:${i*.05}s"><span>📄 ${esc(x.name)}</span><div>${x.projectUrl?`<a class="file-open" href="${esc(x.projectUrl)}" target="_blank" rel="noopener noreferrer">Voir le projet</a>`:''}${x.external?`<a class="file-open" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">Voir</a>`:`<button onclick="prev('${x.url}')">Voir</button><a href="${x.url}" download>Télécharger</a>`}</div></div>`).join(''):'<div class="empty">Aucun fichier pour le moment 📭</div>';
 }
 function prev(u){if(u.startsWith('https://')){window.open(u,'_blank','noopener,noreferrer');return}$('view').innerHTML=`<iframe src="${u}"></iframe>`;$('view').scrollIntoView({behavior:'smooth'})}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeCertificate();closeM()}});
