@@ -137,6 +137,7 @@ $files = [
         ['Atelier 1', 'docs/m-204/Rapport Atelier 1 - JavaScript moderne.pdf'],
         ['Atelier 2', 'docs/m-204/Rapport_Atelier2_Pierre_Feuille_Ciseaux.pdf', 'https://pierre-pappier-ciseaux.vercel.app/'],
         ['Atelier 3', 'docs/m-204/Rapport_Atelier3_Basma_Elmaimouni.pdf', 'https://al-quran-al-karim-three.vercel.app/'],
+        ['Atelier 4', 'docs/m-204/Rapport FruityApp Basma Elmaimouni.pdf','https://fruity-app-e9a640.gitlab.io/'],
       ],
     ],
   ],
